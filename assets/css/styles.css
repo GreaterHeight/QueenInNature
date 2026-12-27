@@ -48,8 +48,8 @@ button{font:inherit}
 .site-header{position:absolute;z-index:10;inset:0 0 auto;color:#fff}
 .header-inner{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.28)}
 .wordmark{display:flex;flex-direction:column;line-height:1}
-.wordmark strong{font:500 1.45rem var(--font-display);letter-spacing:.01em}
-.wordmark small{margin-top:.5rem;font-size:.53rem;letter-spacing:.27em;text-transform:uppercase;opacity:.8}
+.wordmark small{order:0;margin:0 0 .34rem;font-size:.53rem;font-weight:600;letter-spacing:.27em;text-transform:uppercase;opacity:.82}
+.wordmark strong{order:1;font:500 1.45rem var(--font-display);letter-spacing:.01em}
 .nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem)}
 .nav a{font-size:.64rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.94}
 .nav a:hover{color:var(--brand-champagne-gold)}
@@ -288,3 +288,39 @@ button{font:inherit}
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-actions .button{width:100%}
 }
+
+
+/* v1.0.2 — desktop hero blend refinement.
+   The mobile portrait-led composition remains unchanged. */
+@media (min-width:721px){
+  .hero-blue-panel{display:none}
+  .hero-image{
+    -webkit-mask-image:linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.12) 12%,
+      rgba(0,0,0,.48) 27%,
+      rgba(0,0,0,.88) 43%,
+      #000 58%);
+    mask-image:linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.12) 12%,
+      rgba(0,0,0,.48) 27%,
+      rgba(0,0,0,.88) 43%,
+      #000 58%);
+  }
+  .hero:after{
+    background:linear-gradient(90deg,
+      var(--brand-royal-blue) 0%,
+      rgba(31,78,154,.99) 34%,
+      rgba(31,78,154,.94) 48%,
+      rgba(31,78,154,.72) 60%,
+      rgba(27,42,74,.24) 78%,
+      rgba(27,42,74,.08) 100%);
+  }
+}
+
+
+/* v1.0.3 — brand hierarchy correction: personal name above platform name */
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.wordmark small{display:block}
+.wordmark strong{display:block}
