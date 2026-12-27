@@ -15,6 +15,9 @@ Then visit `http://localhost:8000`.
 5. Select branch `main` and folder `/ (root)`, then Save.
 6. Wait for GitHub Pages to publish the site.
 
+## Current deployment address
+Use `https://greaterheight.github.io/QueenInNature/` until a custom domain is purchased and configured. No `CNAME` file is included in this version.
+
 ## Before public launch
 - Confirm the career dates, titles, qualifications and descriptions with Queen.
 - Confirm the recipient email in `assets/js/site.js` (`queeninnature@gmail.com` is provisional).
