@@ -1,30 +1,28 @@
-# Queen In Nature — Static HTML Edition
+# Queen In Nature — Static Website v1.1.0
 
-This edition uses only HTML5, CSS3 and vanilla JavaScript. It does not require Astro, Node.js, Sanity, a CMS, a server or a build step.
+This package builds on v1.0.4 and remains a plain HTML5, CSS3 and vanilla JavaScript site for GitHub Pages. No build step or CMS is required.
 
-## Preview locally
-Open `index.html` in a browser, or run a simple local server from this folder:
-`python -m http.server 8000`
-Then visit `http://localhost:8000`.
+## Pages
+- Home — `index.html`
+- About — `about.html`
+- Experience — `experience.html`
+- Expertise — `expertise.html`
+- Insights — `insights.html`
+- Media & Speaking — `media.html` (approved-content framework; no appearances or engagements are claimed)
+- Resources — `resources.html` (library framework; no downloadable resources are claimed)
+- Opportunities — `opportunities.html`
+- Contact — `contact.html`
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository (for example `queen-in-nature`).
-2. Upload the contents of this folder to the repository root (not the folder itself).
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish the site.
+## Deployment
+Upload the contents of this folder to the root of the existing `greaterheight/QueenInNature` GitHub repository and allow GitHub Pages to publish from the configured branch/root. Do not add a `CNAME` file until the custom domain has been purchased and DNS is ready.
 
-## Current deployment address
-Use `https://greaterheight.github.io/QueenInNature/` until a custom domain is purchased and configured. No `CNAME` file is included in this version.
+## Important launch dependencies
+- The contact form currently uses a `mailto:` hand-off; it is not a server-side form. Confirm the recipient address and test it on target devices before launch.
+- Newsletter subscription is not connected to a provider. Do not describe it as active until configured and tested.
+- Analytics, consent-managed tracking, external integrations and any private credentials require account setup outside this static package. Never place private API keys in this public repository.
+- Existing career dates, role titles, qualifications and descriptions retain their source-confirmation caveats where shown. Reconcile with Queen and the supplied CV/LinkedIn source before final publication.
+- Add media appearances, speaking engagements, testimonials, publications, projects and downloadable resources only after Queen approves the evidence and final copy.
+- Images are the supplied Queen portrait assets. Do not replace them with generic stock or generated portraits presented as Queen.
 
-## Before public launch
-- Confirm the career dates, titles, qualifications and descriptions with Queen.
-- Confirm the recipient email in `assets/js/site.js` (`queeninnature@gmail.com` is provisional).
-- Confirm the LinkedIn URL and all public contact details.
-- Confirm that all supplied portrait images are approved for public website use.
-- Add a working form service if enquiries should be submitted without opening the visitor's email application.
-- Connect `QueenInNature.com` in GitHub Pages Settings → Pages → Custom domain, then configure DNS with the domain registrar.
-
-## Important
-GitHub Pages serves static files only. No database, private API keys, authenticated member area or server-side form processing should be placed in this repository.
+## Quality status
+This is a source-level implementation package. File structure, links and markup can be checked locally, but final browser QA on desktop/mobile, live GitHub Pages verification, form delivery, newsletter delivery, accessibility audit and external integration tests remain release tasks.
