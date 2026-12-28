@@ -1,7 +1,7 @@
-/* Queen In Nature PWA service worker — v2.9.0 */
+/* Queen In Nature PWA service worker — v3.0.0 */
 "use strict";
 const CACHE_PREFIX = "queen-in-nature-";
-const CACHE_NAME = `${CACHE_PREFIX}v2.9.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.0.0`;
 const CORE = [
   "./",
   "./index.html",
@@ -31,7 +31,7 @@ const CORE = [
   "./assets/images/Queen004.webp",
   "./assets/images/Queen002.webp",
   "./assets/images/Queen006.webp",
-  "./assets/images/pwa-icon-192.png",
+    "./assets/images/pwa-icon-192.png",
   "./assets/images/pwa-icon-512.png"
 ];
 self.addEventListener("install", event => {
