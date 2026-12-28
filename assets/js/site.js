@@ -59,24 +59,20 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      const original = node.nodeValue;
-      const trimmed = original.trim();
+      if (typeof node.__queenEnglish !== "string") node.__queenEnglish = node.nodeValue;
+      const english = node.__queenEnglish;
+      const trimmed = english.trim();
       const translated = translations[trimmed];
-      if (language === "fr" && translated) {
-        node.nodeValue = original.replace(trimmed, translated);
-      } else if (language === "en" && node.__queenEnglish) {
-        node.nodeValue = node.__queenEnglish;
-      }
-      if (!node.__queenEnglish) node.__queenEnglish = original;
+      node.nodeValue = language === "fr" && translated
+        ? english.replace(trimmed, translated)
+        : english;
     });
     document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(element => {
       ["placeholder","title","aria-label"].forEach(attribute => {
         const value = element.getAttribute(attribute);
-        if (!value) return;
-        if (!element.dataset["queenEn" + attribute]) element.dataset["queenEn" + attribute] = value;
+        if (value && !element.dataset["queenEn" + attribute]) element.dataset["queenEn" + attribute] = value;
         const english = element.dataset["queenEn" + attribute];
-        if (language === "fr") element.setAttribute(attribute, translations[english] || english);
-        else element.setAttribute(attribute, english);
+        if (english) element.setAttribute(attribute, language === "fr" ? (translations[english] || english) : english);
       });
     });
     document.documentElement.lang = language;
