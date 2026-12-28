@@ -42,7 +42,9 @@
           const tags = (item.tags || []).map(tag => `<span class="editorial-tag">${safe(tag)}</span>`).join("");
           const date = item.datePublished ? new Date(`${item.datePublished}T12:00:00`).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "";
           const type = kind === "insights" ? `${Number(item.readingTime) > 0 ? `${Number(item.readingTime)} min read` : "Article"}` : safe(item.resourceType || "Resource");
-          const href = safeHref(item.url);\n          if (!href) return "";\n          return `<article class="editorial-card">
+          const href = safeHref(item.url);
+          if (!href) return "";
+          return `<article class="editorial-card">
             <div class="editorial-card-meta"><span>${safe(item.category || "General")}</span><span>${safe(date)}</span></div>
             <h3><a href="${safe(href)}">${safe(item.title)}</a></h3>
             <p>${safe(item.summary)}</p>
