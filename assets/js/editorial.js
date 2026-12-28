@@ -6,7 +6,7 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
   const safeHref = value => {
-    if (typeof value !== "string" || !value.trim() || /[\\\\\\u0000-\\u001f]/.test(value) || value.startsWith("//")) return null;
+    if (typeof value !== "string" || !value.trim() || /[\u0000-\u001f\\]/.test(value) || value.startsWith("//")) return null;
     try {
       const target = new URL(value, location.href);
       if (!["http:", "https:"].includes(target.protocol)) return null;
