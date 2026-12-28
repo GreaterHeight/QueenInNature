@@ -49,7 +49,7 @@
   if (languageToggle) {
     const params = new URLSearchParams(window.location.search);
     const originalUrl = params.get("u");
-    const translatedHost = /(^|\\.)translate\\.google\\./i.test(window.location.hostname);
+    const translatedHost = /(^|\.)translate\.google\./i.test(window.location.hostname);
     const frenchView = translatedHost && Boolean(originalUrl);
     languageToggle.textContent = frenchView ? "EN" : "FR";
     languageToggle.setAttribute("aria-label", frenchView ? "View the website in English" : "Afficher le site en français");
