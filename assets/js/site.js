@@ -43,26 +43,58 @@
     try { localStorage.setItem("queen-theme", next); } catch (_) {}
   });
 
-  // English is the authored default. FR opens a translated French view;
-  // the control changes to EN in the translated wrapper and returns to source.
+  // Native, local English/French switching. No external translation service,
+  // navigation, postback, or page reload is used.
   const languageToggle = document.querySelector("[data-language-toggle]");
-  if (languageToggle) {
-    const params = new URLSearchParams(window.location.search);
-    const originalUrl = params.get("u");
-    const translatedHost = /(^|\.)translate\.google\./i.test(window.location.hostname);
-    const frenchView = translatedHost && Boolean(originalUrl);
-    languageToggle.textContent = frenchView ? "EN" : "FR";
-    languageToggle.setAttribute("aria-label", frenchView ? "View the website in English" : "Afficher le site en français");
-    languageToggle.setAttribute("title", frenchView ? "View the website in English" : "Afficher le site en français");
-    languageToggle.addEventListener("click", () => {
-      if (frenchView && originalUrl) {
-        window.location.assign(originalUrl);
-        return;
+  const translations = window.QUEEN_TRANSLATIONS || {};
+  const translateText = (language) => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent || parent.closest("script,style,noscript,svg,code,pre,[data-no-translate]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
       }
-      const target = "https://translate.google.com/translate?sl=en&tl=fr&u=" + encodeURIComponent(window.location.href);
-      window.location.assign(target);
     });
-  }
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const original = node.nodeValue;
+      const trimmed = original.trim();
+      const translated = translations[trimmed];
+      if (language === "fr" && translated) {
+        node.nodeValue = original.replace(trimmed, translated);
+      } else if (language === "en" && node.__queenEnglish) {
+        node.nodeValue = node.__queenEnglish;
+      }
+      if (!node.__queenEnglish) node.__queenEnglish = original;
+    });
+    document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(element => {
+      ["placeholder","title","aria-label"].forEach(attribute => {
+        const value = element.getAttribute(attribute);
+        if (!value) return;
+        if (!element.dataset["queenEn" + attribute]) element.dataset["queenEn" + attribute] = value;
+        const english = element.dataset["queenEn" + attribute];
+        if (language === "fr") element.setAttribute(attribute, translations[english] || english);
+        else element.setAttribute(attribute, english);
+      });
+    });
+    document.documentElement.lang = language;
+    document.documentElement.dataset.language = language;
+    if (languageToggle) {
+      languageToggle.textContent = language === "fr" ? "EN" : "FR";
+      languageToggle.setAttribute("aria-label", language === "fr" ? "Afficher le site en anglais" : "Afficher le site en français");
+      languageToggle.setAttribute("title", language === "fr" ? "Afficher le site en anglais" : "Afficher le site en français");
+    }
+  };
+  let savedLanguage = "en";
+  try { savedLanguage = localStorage.getItem("queen-language") || "en"; } catch (_) {}
+  translateText(savedLanguage === "fr" ? "fr" : "en");
+  if (languageToggle) languageToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.language === "fr" ? "en" : "fr";
+    translateText(next);
+    try { localStorage.setItem("queen-language", next); } catch (_) {}
+  });
 
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
