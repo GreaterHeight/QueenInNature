@@ -5,6 +5,14 @@
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
+  const safeHref = value => {
+    if (typeof value !== "string" || !value.trim() || /[\\\\\\u0000-\\u001f]/.test(value) || value.startsWith("//")) return null;
+    try {
+      const target = new URL(value, location.href);
+      if (!["http:", "https:"].includes(target.protocol)) return null;
+      return target.href;
+    } catch (_) { return null; }
+  };
   fetch("content/content-index.json")
     .then(response => { if (!response.ok) throw new Error("Catalogue unavailable"); return response.json(); })
     .then(catalogue => sections.forEach(section => {
@@ -34,13 +42,13 @@
           const tags = (item.tags || []).map(tag => `<span class="editorial-tag">${safe(tag)}</span>`).join("");
           const date = item.datePublished ? new Date(`${item.datePublished}T12:00:00`).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "";
           const type = kind === "insights" ? `${Number(item.readingTime) > 0 ? `${Number(item.readingTime)} min read` : "Article"}` : safe(item.resourceType || "Resource");
-          return `<article class="editorial-card">
+          const href = safeHref(item.url);\n          if (!href) return "";\n          return `<article class="editorial-card">
             <div class="editorial-card-meta"><span>${safe(item.category || "General")}</span><span>${safe(date)}</span></div>
-            <h3><a href="${safe(item.url)}">${safe(item.title)}</a></h3>
+            <h3><a href="${safe(href)}">${safe(item.title)}</a></h3>
             <p>${safe(item.summary)}</p>
             <div class="editorial-card-footer"><span>${safe(item.author || "Queen Obiwulu")}</span><span>${type}</span></div>
             ${tags ? `<div class="editorial-tags">${tags}</div>` : ""}
-            <a class="text-link" href="${safe(item.url)}">Read more <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="${safe(href)}">Read more <span aria-hidden="true">→</span></a>
           </article>`;
         }).join("");
       };
