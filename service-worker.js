@@ -27,6 +27,8 @@ const CORE = [
   "./assets/images/Queen001.webp",
   "./assets/images/Queen003.webp",
   "./assets/images/Queen004.webp",
+  "./assets/images/Queen002.webp",
+  "./assets/images/Queen006.webp",
   "./assets/images/pwa-icon-192.png",
   "./assets/images/pwa-icon-512.png"
 ];
