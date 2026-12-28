@@ -92,6 +92,15 @@
     try { localStorage.setItem("queen-language", next); } catch (_) {}
   });
 
+  // Back-to-top control: visible near the page top and smoothly scrolls on activation.
+  const backTop = document.getElementById("back-top");
+  if (backTop) {
+    const updateBackTop = () => backTop.classList.toggle("visible", window.scrollY > 280);
+    updateBackTop();
+    window.addEventListener("scroll", updateBackTop, { passive: true });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  }
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
