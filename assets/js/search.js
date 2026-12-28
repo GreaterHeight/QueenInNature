@@ -7,6 +7,14 @@
   let index = [];
   const normalise = value => (value || "").toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function safeInternalUrl(value) {
+    if (typeof value !== "string" || !value.trim() || /[\u0000-\u001f\\]/.test(value) || value.startsWith("//")) return null;
+    try {
+      const target = new URL(value, location.href);
+      const basePath = new URL("./", location.href).pathname;
+      return target.origin === location.origin && target.pathname.startsWith(basePath) ? target.href : null;
+    } catch (_) { return null; }
+  }
   Promise.all([
     fetch("assets/js/search-index.json").then(r => { if (!r.ok) throw new Error("Page index unavailable"); return r.json(); }),
     fetch("content/content-index.json").then(r => { if (!r.ok) throw new Error("Editorial index unavailable"); return r.json(); })
