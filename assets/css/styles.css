@@ -562,3 +562,52 @@ html[data-theme="dark"] .not-found-panel{background:#18243A}
 .not-found .site-footer{padding:1.2rem 0}
 @media(max-width:1000px){.nav-icon-button{width:36px;height:36px}}
 @media(max-width:720px){.nav-icon-button{width:40px;height:40px}.language-menu{top:0;right:calc(100% + .5rem)}.not-found-main{padding:2rem 0 4rem}.not-found-panel{width:100%}}
+
+/* v2.8.0 — visual refinement for 404 and navigation utilities */
+.nav-utilities{display:inline-flex;align-items:center;gap:.55rem;margin-left:.15rem;padding-left:.8rem;border-left:1px solid rgba(255,255,255,.28)}
+.nav-utility-button{appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.35rem;width:38px;height:38px;min-width:38px;padding:0!important;border:1px solid rgba(247,231,206,.65)!important;border-radius:50%!important;background:rgba(27,42,74,.24)!important;color:#fff!important;opacity:1!important;box-shadow:none!important;text-decoration:none!important;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.nav-utility-button:after{display:none!important}
+.nav-utility-button:hover,.nav-utility-button:focus-visible{background:var(--brand-light-champagne)!important;border-color:var(--brand-light-champagne)!important;color:var(--brand-navy-blue)!important;transform:translateY(-1px)}
+.nav-utility-button svg{display:block;width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.language-trigger{width:auto!important;min-width:65px;padding:0 .55rem!important;border-radius:22px!important;font:700 .65rem/1 var(--font-body)!important;letter-spacing:.04em}
+.language-trigger .language-chevron{width:12px;height:12px;flex-basis:12px;opacity:.8}
+.language-switch{position:relative;display:inline-flex;align-items:center}
+.language-menu{position:absolute;z-index:100;top:calc(100% + .7rem);right:0;min-width:145px;padding:.35rem;background:var(--brand-navy-blue);border:1px solid rgba(247,231,206,.35);box-shadow:0 14px 35px rgba(0,0,0,.24)}
+.language-menu[hidden]{display:none!important}
+.language-menu a{display:block;padding:.65rem .8rem;color:#fff!important;font-size:.72rem!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+.language-menu a:hover{background:rgba(247,231,206,.14);color:var(--brand-light-champagne)!important}
+@media(max-width:1000px){.nav-utilities{gap:.45rem;margin-left:0;padding-left:0;border-left:0}.nav-utility-button{width:36px;height:36px;min-width:36px}}
+@media(max-width:720px){.nav-utilities{display:flex;width:100%;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}.nav-utility-button{width:42px;height:42px;min-width:42px}.language-trigger{min-width:72px!important}.language-menu{top:0;left:calc(100% + .6rem);right:auto}}
+/* 404 is a complete page composition, not a short content strip. */
+html,body{min-height:100%}
+body.not-found{min-height:100svh;display:flex;flex-direction:column;background:var(--paper)!important;color:var(--brand-navy-blue)}
+body.not-found>.site-header{position:relative!important;inset:auto!important;display:block;width:100%;background:linear-gradient(105deg,var(--brand-royal-blue),var(--brand-navy-blue))!important;color:#fff!important}
+body.not-found .header-inner{min-height:100px;height:auto;gap:2rem}
+body.not-found .wordmark,body.not-found .nav a,body.not-found .menu-toggle{color:#fff}
+body.not-found .not-found-main{display:flex!important;flex:1 0 auto;align-items:center;justify-content:center;min-height:clamp(570px,calc(100svh - 190px),900px);padding:clamp(4rem,8vw,8rem) 0;background:radial-gradient(ellipse at 82% 18%,rgba(201,174,114,.18),transparent 34%),linear-gradient(135deg,#F7E7CE 0%,#FFFCF8 54%,#F2EDE4 100%)!important}
+body.not-found .not-found-main>.container{width:min(1120px,calc(100% - 2*var(--gutter)))}
+body.not-found .not-found-panel{max-width:900px;margin-inline:auto;padding:clamp(2.5rem,6vw,5.5rem);background:transparent!important;color:var(--brand-navy-blue)!important;border:0;border-left:4px solid var(--brand-champagne-gold);box-shadow:none!important;overflow:visible}
+body.not-found .not-found-panel:after{right:-1.5rem;bottom:-5.5rem;font-size:clamp(10rem,25vw,19rem);color:rgba(31,78,154,.075)}
+body.not-found .not-found-code{display:inline-flex;align-items:center;gap:.8rem;margin:0 0 1.5rem;color:var(--brand-burgundy);font-size:.72rem;letter-spacing:.2em}
+body.not-found .not-found-code:before{content:"";width:34px;height:1px;background:var(--brand-champagne-gold)}
+body.not-found .not-found-panel h1{max-width:780px;margin:.6rem 0 1.3rem;font-size:clamp(3rem,6.2vw,5.8rem);line-height:1.02;letter-spacing:-.045em;color:var(--brand-navy-blue)}
+body.not-found .not-found-panel p{max-width:620px;margin:0;color:#586276;font-size:1.05rem;line-height:1.8}
+body.not-found .not-found-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+body.not-found .not-found-actions .button{min-height:54px}
+body.not-found .not-found-actions .button--outline{background:transparent;border-color:var(--brand-royal-blue)!important;color:var(--brand-royal-blue)!important}
+body.not-found .not-found-actions .button--outline:hover{background:var(--brand-royal-blue)!important;color:#fff!important}
+body.not-found .site-footer{flex:0 0 auto;padding:1.5rem 0;background:var(--brand-navy-blue)}
+body.not-found .site-footer .footer-bottom{padding-top:.7rem;border-top:1px solid rgba(247,231,206,.24)}
+html[data-theme="dark"] body.not-found{background:#101827!important}
+html[data-theme="dark"] body.not-found .not-found-main{background:linear-gradient(135deg,#101827,#18243A)!important}
+html[data-theme="dark"] body.not-found .not-found-panel h1{color:#F7E7CE}
+html[data-theme="dark"] body.not-found .not-found-panel p{color:#C8D0DD}
+@media(max-width:720px){
+ body.not-found .header-inner{min-height:78px}
+ body.not-found .not-found-main{min-height:calc(100svh - 160px);padding:3rem 0}
+ body.not-found .not-found-panel{padding:2rem 1.4rem 2rem 1.5rem}
+ body.not-found .not-found-panel h1{font-size:clamp(2.7rem,11vw,4rem)}
+ body.not-found .not-found-panel p{font-size:.94rem}
+ body.not-found .not-found-actions{flex-direction:column;align-items:stretch}
+ body.not-found .not-found-actions .button{width:100%}
+}

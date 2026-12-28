@@ -100,7 +100,7 @@ for page in html_files:
 sw = ROOT / "service-worker.js"
 if sw.exists():
     source = sw.read_text(encoding="utf-8")
-    if "v2.7.0" not in source:
+    if "v2.8.0" not in source:
         ERRORS.append("service-worker.js: cache version must be bumped for this release")
     for image in ("Queen001.webp", "Queen002.webp", "Queen003.webp", "Queen004.webp", "Queen006.webp"):
         if image not in source:
