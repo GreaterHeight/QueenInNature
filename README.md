@@ -26,3 +26,7 @@ Upload the contents of this folder to the root of the existing `greaterheight/Qu
 
 ## Quality status
 This is a source-level implementation package. File structure, links and markup can be checked locally, but final browser QA on desktop/mobile, live GitHub Pages verification, form delivery, newsletter delivery, accessibility audit and external integration tests remain release tasks.
+
+
+## v1.2.0 visual treatment
+This package adds page-specific editorial hero imagery and visual refinements across the nine destinations. Review `CHANGELOG-v1.2.0.md` for exact changes and remaining dependencies. The static site still requires browser/device QA and external-service configuration before launch.
