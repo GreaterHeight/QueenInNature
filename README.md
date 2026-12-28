@@ -1,15 +1,21 @@
-# Queen In Nature — v2.1.0 Deployment Readiness
+# Queen In Nature — v2.3.0 Production Remediation
 
-This package prepares the v2.0.0 website for controlled GitHub Pages deployment and production acceptance.
+The v2.3.0 source remediation has been merged into `main` and successfully deployed through GitHub Pages.
 
-## Important
-**This release has not been deployed to GitHub Pages.** It contains the deployment runbook and acceptance records. Runtime browser tests were blocked by the execution environment. Follow `DEPLOYMENT-RUNBOOK-v2.1.0.md` and complete the acceptance record before declaring launch.
+## Verified release evidence
+- Merge commit: `247740f3aa9c7f74be38b518e791bdcb5abbf6c8`
+- Pull request: [#3 — Production remediation](https://github.com/GreaterHeight/QueenInNature/pull/3)
+- Source-quality workflow: passed.
+- GitHub Pages build: passed.
+- GitHub Pages deploy job: passed.
 
-## Key files
-- `DEPLOYMENT-RUNBOOK-v2.1.0.md` — deployment, acceptance and rollback procedure.
-- `QA-VALIDATION-v2.1.0.md` — actual source-check results and limitations.
-- `CHANGELOG-v2.1.0.md` — release changes.
-- `assets/js/integration-config.js` — approved WhatsApp number; other provider fields remain unconfigured.
+## Important acceptance limitation
+Successful deployment and automated source checks do not establish full production acceptance. Real-browser and device checks remain outstanding for form behaviour, service-worker update/offline behaviour, keyboard/screen-reader accessibility, responsive layouts and performance. Contact, newsletter and analytics providers remain unconfigured. The final custom-domain decision remains deferred.
+
+## Key documentation
+- `PRODUCTION-REMEDIATION-v2.3.0.md` — change summary and outstanding acceptance checks.
+- `DEPLOYMENT-RUNBOOK-v2.1.0.md` — deployment and rollback guidance.
+- `QA-VALIDATION-v2.1.0.md` — earlier source-check evidence and limitations.
 
 ## Architecture
-Static HTML5, CSS3, Vanilla JavaScript and GitHub Pages. No CMS or build system. Do not add a CNAME until the custom domain is purchased and DNS is ready.
+Static HTML5, CSS3, Vanilla JavaScript and GitHub Pages. No CMS or build system. Do not change canonical URLs, sitemap, CNAME or DNS until the final domain is confirmed.
