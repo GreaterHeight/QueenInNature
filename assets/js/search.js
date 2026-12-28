@@ -32,7 +32,10 @@
       return {...page,score};
     }).filter(p => p.score === terms.length).sort((a,b) => b.score-a.score);
     status.textContent = matches.length ? `${matches.length} result${matches.length===1?"":"s"} for “${query}”` : `No results found for “${query}”. Try a different term.`;
-    results.innerHTML = matches.map(p => `<article class="search-result"><span class="eyebrow">${escapeHTML(p.title)}</span><h2><a href="${encodeURI(p.url)}">${escapeHTML(p.title)}</a></h2><p>${escapeHTML(p.description)}</p><a class="text-link" href="${encodeURI(p.url)}">Open page →</a></article>`).join("");
+    results.innerHTML = matches.map(p => {
+      const href = safeInternalUrl(p.url);
+      return href ? `<article class="search-result"><span class="eyebrow">${escapeHTML(p.title)}</span><h2><a href="${escapeHTML(href)}">${escapeHTML(p.title)}</a></h2><p>${escapeHTML(p.description)}</p><a class="text-link" href="${escapeHTML(href)}">Open page →</a></article>` : "";
+    }).join("");
   }
   form.addEventListener("submit", event => { event.preventDefault(); const q=input.value.trim(); if(!q)return; const url=new URL(location.href); url.searchParams.set("q",q); history.replaceState({}, "", url); run(q); });
 })();
