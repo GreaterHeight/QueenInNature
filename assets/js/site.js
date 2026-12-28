@@ -43,34 +43,30 @@
     try { localStorage.setItem("queen-theme", next); } catch (_) {}
   });
 
-  // English is the authored site language. French opens a Google Translate
-  // rendering of the current page; no translated content is falsely presented
-  // as editorially reviewed or published by Queen.
+  // Compact FR/EN language toggle. English is the authored default;
+  // French is offered through Google Translate until reviewed French pages exist.
   const languageToggle = document.querySelector("[data-language-toggle]");
-  const languageMenu = document.querySelector("[data-language-menu]");
-  if (languageToggle && languageMenu) {
+  if (languageToggle) {
+    const params = new URLSearchParams(window.location.search);
+    const translatedSource = params.get("u") || params.get("url");
+    const isTranslateHost = /(^|\\.)translate\\.google\\./i.test(window.location.hostname);
+    const isFrenchView = isTranslateHost && (params.get("tl") === "fr" || params.get("hl") === "fr" || Boolean(translatedSource));
+    const setLanguageControl = french => {
+      languageToggle.textContent = french ? "EN" : "FR";
+      languageToggle.dataset.languageState = french ? "fr" : "en";
+      languageToggle.setAttribute("aria-label", french ? "Afficher le site en anglais" : "Afficher le site en français");
+      languageToggle.setAttribute("title", french ? "View the website in English" : "Afficher le site en français");
+    };
+    setLanguageControl(isFrenchView);
     languageToggle.addEventListener("click", () => {
-      const expanded = languageToggle.getAttribute("aria-expanded") === "true";
-      languageToggle.setAttribute("aria-expanded", String(!expanded));
-      languageMenu.hidden = expanded;
-    });
-    languageMenu.querySelectorAll("[data-language]").forEach(link => link.addEventListener("click", event => {
-      event.preventDefault();
-      const language = link.getAttribute("data-language");
-      languageMenu.hidden = true;
-      languageToggle.setAttribute("aria-expanded", "false");
-      if (language === "fr") {
-        const target = "https://translate.google.com/translate?sl=en&tl=fr&u=" + encodeURIComponent(location.href);
-        window.location.assign(target);
-      } else {
-        window.location.assign(location.href);
+      if (isFrenchView) {
+        const original = translatedSource;
+        if (original) window.location.assign(original);
+        else window.location.assign("https://greaterheight.github.io/QueenInNature/");
+        return;
       }
-    }));
-    document.addEventListener("click", event => {
-      if (!languageMenu.contains(event.target) && !languageToggle.contains(event.target)) {
-        languageMenu.hidden = true;
-        languageToggle.setAttribute("aria-expanded", "false");
-      }
+      const target = "https://translate.google.com/translate?sl=en&tl=fr&u=" + encodeURIComponent(window.location.href);
+      window.location.assign(target);
     });
   }
 
