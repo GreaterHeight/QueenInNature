@@ -1,7 +1,7 @@
 name: Queen In Nature source quality
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/v2.3.0-production-remediation']
   pull_request:
     branches: [main]
 permissions:
