@@ -630,3 +630,24 @@ html[data-theme="dark"] body.not-found .not-found-panel p{color:#C8D0DD}
 #back-top:hover,.whatsapp-float:hover{filter:brightness(1.12)}
 #back-top:focus-visible,.whatsapp-float:focus-visible{outline:3px solid var(--brand-champagne-gold);outline-offset:3px}
 @media(max-width:520px){.whatsapp-float{right:1rem;bottom:1rem}#back-top{right:1rem;bottom:4.8rem}}
+
+/* v3.0.2 — smoother desktop portrait-to-brand transition on Experience and Opportunities.
+   Mobile hero treatment is intentionally unchanged. */
+@media (min-width:721px){
+ .interior-hero--experience:before,
+ .interior-hero--opportunities:before{
+  width:min(62%,900px);
+  background-size:cover;
+ }
+ .interior-hero--experience:after,
+ .interior-hero--opportunities:after{
+  background:linear-gradient(90deg,
+   var(--brand-navy-blue) 0%,
+   var(--brand-navy-blue) 30%,
+   rgba(27,42,74,.97) 42%,
+   rgba(27,42,74,.84) 52%,
+   rgba(27,42,74,.56) 65%,
+   rgba(27,42,74,.20) 82%,
+   rgba(27,42,74,.08) 100%);
+ }
+}
