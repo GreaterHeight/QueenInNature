@@ -85,12 +85,12 @@ for page in html_files:
         import re
         forms = re.findall(r'<form\\b[^>]*data-contact-form[^>]*>', source, flags=re.I)
         for form in forms:
-            if not re.search(r'\\bmethod=["\\']post["\\']', form, flags=re.I):
+            if 'method="post"' not in form.lower():
                 ERRORS.append(f"{page.name}: contact form must use POST to prevent query-string exposure")
-        if not re.search(r'<button\\b(?=[^>]*type=["\\']submit["\\'])(?=[^>]*\\bdisabled\\b)[^>]*>', source, flags=re.I):
+        if not re.search(r"""<button\\b(?=[^>]*type=["']submit["'])(?=[^>]*\\bdisabled\\b)[^>]*>""", source, flags=re.I):
             ERRORS.append(f"{page.name}: contact form submit control must be disabled until provider configuration")
 
-    for match in re.finditer(r'<script\\b[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', source, flags=re.I | re.S):
+    for match in re.finditer(r"""<script\\b[^>]*type=["']application/ld\\+json["'][^>]*>(.*?)</script>""", source, flags=re.I | re.S):
         try:
             json.loads(match.group(1))
         except Exception as exc:
