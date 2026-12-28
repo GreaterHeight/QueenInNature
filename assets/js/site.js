@@ -23,6 +23,57 @@
     });
     window.addEventListener("resize", () => { if (window.innerWidth > 720) closeMenu(); });
   }
+
+  // Persistent light/dark theme preference.
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    if (themeToggle) {
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  };
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("queen-theme") || "light"; } catch (_) {}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+  if (themeToggle) themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("queen-theme", next); } catch (_) {}
+  });
+
+  // English is the authored site language. French opens a Google Translate
+  // rendering of the current page; no translated content is falsely presented
+  // as editorially reviewed or published by Queen.
+  const languageToggle = document.querySelector("[data-language-toggle]");
+  const languageMenu = document.querySelector("[data-language-menu]");
+  if (languageToggle && languageMenu) {
+    languageToggle.addEventListener("click", () => {
+      const expanded = languageToggle.getAttribute("aria-expanded") === "true";
+      languageToggle.setAttribute("aria-expanded", String(!expanded));
+      languageMenu.hidden = expanded;
+    });
+    languageMenu.querySelectorAll("[data-language]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      const language = link.getAttribute("data-language");
+      languageMenu.hidden = true;
+      languageToggle.setAttribute("aria-expanded", "false");
+      if (language === "fr") {
+        const target = "https://translate.google.com/translate?sl=en&tl=fr&u=" + encodeURIComponent(location.href);
+        window.location.assign(target);
+      } else {
+        window.location.assign(location.href);
+      }
+    }));
+    document.addEventListener("click", event => {
+      if (!languageMenu.contains(event.target) && !languageToggle.contains(event.target)) {
+        languageMenu.hidden = true;
+        languageToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
