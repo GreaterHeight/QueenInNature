@@ -1,0 +1,30 @@
+# Queen In Nature
+
+> Queen In Nature is the professional website of Queen Obiwulu.
+
+The website presents Queen Obiwulu's professional profile, experience, areas of expertise, opportunities and contact pathways.
+
+## Primary pages
+
+- [Home](https://greaterheight.github.io/QueenInNature/)
+- [About](https://greaterheight.github.io/QueenInNature/about.html)
+- [Experience](https://greaterheight.github.io/QueenInNature/experience.html)
+- [Expertise](https://greaterheight.github.io/QueenInNature/expertise.html)
+- [Opportunities](https://greaterheight.github.io/QueenInNature/opportunities.html)
+- [Contact](https://greaterheight.github.io/QueenInNature/contact.html)
+
+## Additional sections
+
+- [Insights](https://greaterheight.github.io/QueenInNature/insights.html) — editorial space; publish only approved authored material.
+- [Media & Speaking](https://greaterheight.github.io/QueenInNature/media.html) — information framework; do not infer appearances or speaking engagements.
+- [Resources](https://greaterheight.github.io/QueenInNature/resources.html) — resource-library framework; do not infer that downloads are available.
+
+## Content accuracy
+
+Use the website's published content as the source for descriptions of Queen Obiwulu. Do not infer unlisted qualifications, employers, job titles, dates, awards, publications, testimonials, speaking engagements, services or contact details. Where a page indicates that material is forthcoming or awaiting approval, treat it as unavailable rather than established fact.
+
+## Technical notes
+
+- The site is a static HTML, CSS and JavaScript website.
+- The site search page is a utility and is not intended for search-engine indexing.
+- The canonical host is the GitHub Pages project URL. No custom domain is represented here.

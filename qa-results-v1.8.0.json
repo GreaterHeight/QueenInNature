@@ -1,0 +1,10 @@
+{
+  "release": "1.8.0",
+  "source_issues": [],
+  "html_files": 12,
+  "js_files": 5,
+  "json_files": 3,
+  "browser_runtime": "NOT TESTED",
+  "accessibility": "NOT TESTED",
+  "features": 58
+}

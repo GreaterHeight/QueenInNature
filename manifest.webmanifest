@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Queen In Nature \u2014 Queen Obiwulu",
+  "short_name": "Queen In Nature",
+  "description": "Queen Obiwulu's professional profile, experience, expertise and opportunities.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7E7CE",
+  "theme_color": "#1B2A4A",
+  "icons": [
+    {
+      "src": "assets/images/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

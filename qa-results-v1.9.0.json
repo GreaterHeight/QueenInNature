@@ -1,0 +1,14 @@
+{
+  "release": "v2.0.0",
+  "html_documents": 12,
+  "javascript_files_syntax_checked": 5,
+  "json_files_parsed": 3,
+  "source_validation_errors": 0,
+  "contact_form": "intentionally disabled pending approved HTTPS endpoint",
+  "newsletter": "inactive",
+  "analytics": "inactive",
+  "whatsapp": "configured_click_to_chat_link; account ownership and delivery not verified",
+  "live_browser_testing": "not performed",
+  "provider_acceptance": "not performed",
+  "whatsapp_number_international": "2347062634397"
+}

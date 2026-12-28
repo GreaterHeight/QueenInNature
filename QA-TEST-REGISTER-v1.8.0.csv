@@ -1,0 +1,16 @@
+Test ID,Test,Status,Evidence / Limitation
+SRC-01,12 HTML pages/templates enumerated,PASS,12 files
+SRC-02,"Titles, H1 and viewport presence",PASS,Source-level presence checks
+SRC-03,"Local assets, internal links and fragments",PASS,
+SRC-04,JSON and manifest parsing,PASS,
+SRC-05,Sitemap XML parsing,PASS,
+SRC-06,JavaScript syntax,PASS,5 files checked with node --check
+SRC-07,Image alt attribute presence,PASS,Does not assess descriptive quality
+RUN-01,Desktop/mobile browser runtime,NOT TESTED,Browser navigation blocked by environment
+A11Y-01,"Keyboard, screen reader and contrast",NOT TESTED,Manual assistive-technology review required
+PWA-01,Installability/offline/update lifecycle,NOT TESTED,HTTPS browser runtime required
+INT-01,Contact form and email routing,BLOCKED,Endpoint not configured
+INT-02,Newsletter and analytics,BLOCKED,Providers not configured
+INT-03,WhatsApp integration,BLOCKED,Approved number not configured
+SEO-01,Social preview validation,NOT TESTED,Approved OG image absent
+DEP-01,Official domain deployment,NOT TESTED,Custom domain not configured

@@ -1,0 +1,18 @@
+{
+  "release": "2.1.0",
+  "status": "deployment_readiness_prepared_not_deployed",
+  "checks": {
+    "html_files": 12,
+    "public_pages": 10,
+    "public_pages_with_whatsapp": 10,
+    "whatsapp_number_configured": true,
+    "javascript_files_syntax_checked": 4,
+    "javascript_syntax_passed": 4,
+    "manifest_json_valid": true,
+    "sitemap_xml_valid": true,
+    "missing_local_html_references": 0,
+    "browser_runtime_test": "blocked_by_execution_environment_policy",
+    "live_deployment": "not_performed"
+  },
+  "production_acceptance": "pending"
+}

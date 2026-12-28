@@ -1,5 +1,6 @@
-
 (() => {
+  "use strict";
+  const config = window.QUEEN_SITE_CONFIG || {};
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
   const closeMenu = () => {
@@ -25,6 +26,8 @@
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
+  // Provider-configured enquiry form. No submission is attempted until a
+  // verified HTTPS endpoint is explicitly supplied in integration-config.js.
   const form = document.querySelector("[data-contact-form]");
   if (form) {
     const select = form.querySelector("#contact-purpose");
@@ -33,18 +36,63 @@
       const option = [...select.options].find(o => o.textContent.trim() === requested);
       if (option) select.value = option.value || option.textContent;
     }
-    form.addEventListener("submit", event => {
+    const status = form.querySelector("[data-form-status]");
+    const submit = form.querySelector("[data-contact-submit], [type='submit']");
+    const endpoint = String(config.contactFormEndpoint || "").trim();
+    let validEndpoint = false;
+    try {
+      const parsed = new URL(endpoint);
+      validEndpoint = parsed.protocol === "https:" && Boolean(parsed.hostname);
+    } catch (_) {}
+    if (submit) {
+      submit.disabled = !validEndpoint;
+      submit.textContent = validEndpoint ? "Submit enquiry" : "Online enquiry service not connected";
+      submit.setAttribute("aria-disabled", String(!validEndpoint));
+    }
+    if (!validEndpoint && status) {
+      status.textContent = "The online enquiry service is not active. Your information has not been sent.";
+    }
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+      if (!validEndpoint) {
+        if (status) status.textContent = "The online enquiry service is not active. Your information has not been sent.";
+        return;
+      }
       if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const fields = [["Name", data.get("name")], ["Email", data.get("email")], ["Enquiry type", data.get("purpose")], ["Message", data.get("message")]];
-      const body = fields.map(([label, value]) => `${label}:\n${value}`).join("\n\n");
-      const subject = `Queen In Nature — ${data.get("purpose")}`;
-      // PROVISIONAL: replace with Queen's confirmed public contact email before launch.
-      const recipient = "queeninnature@gmail.com";
-      const status = form.querySelector("[data-form-status]");
-      if (status) status.textContent = "Your email application should open with the enquiry prepared. Please review and send it there.";
-      location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (submit) { submit.disabled = true; submit.setAttribute("aria-busy", "true"); }
+      if (status) status.textContent = "Sending your enquiry…";
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" },
+          mode: "cors",
+          credentials: "omit",
+          redirect: "error",
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        form.reset();
+        if (status) status.textContent = "Thank you. Your enquiry has been submitted.";
+        window.dispatchEvent(new CustomEvent("queen:conversion", { detail: { name: "enquiry_submitted" } }));
+      } catch (_) {
+        if (status) status.textContent = "We could not confirm submission. Please try again later; do not assume your enquiry was received.";
+      } finally {
+        window.clearTimeout(timeout);
+        if (submit) { submit.disabled = false; submit.removeAttribute("aria-busy"); }
+      }
     });
   }
+
+  // Conversion event hooks are intentionally local-only until an approved
+  // analytics provider and measurement ID are supplied and consent is defined.
+  document.addEventListener("click", event => {
+    const target = event.target.closest("[data-conversion]");
+    if (!target) return;
+    window.dispatchEvent(new CustomEvent("queen:conversion", {
+      detail: { name: target.getAttribute("data-conversion") }
+    }));
+  });
 })();
