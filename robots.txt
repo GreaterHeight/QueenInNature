@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://greaterheight.github.io/QueenInNature/sitemap.xml
+Sitemap: https://queeninnature.greaterheight.tech/sitemap.xml
