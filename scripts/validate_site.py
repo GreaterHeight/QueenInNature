@@ -100,9 +100,9 @@ for page in html_files:
 sw = ROOT / "service-worker.js"
 if sw.exists():
     source = sw.read_text(encoding="utf-8")
-    if "v3.0.3" not in source:
+    if "v3.0.5" not in source:
         ERRORS.append("service-worker.js: cache version must be bumped for this release")
-    for image in ("Queen001.webp", "Queen002.webp", "Queen003.webp", "Queen004.webp", "Queen006.webp", "Queen-Laughing Woman-in-Navy-Hoodie.jpg"):
+    for image in ("Queen001.webp", "Queen002.webp", "Queen003.webp", "Queen004.webp", "Queen006.webp", "Smiling-Queen.webp", "Queen-Laughing Woman-in-Navy-Hoodie.jpg"):
         if image not in source:
             ERRORS.append(f"service-worker.js: approved portrait not precached: {image}")
 
