@@ -94,6 +94,14 @@ The following are separate gates and must not be inferred from one another:
 **Authorising person / role:** ____________________  
 **Date:** ____________________
 
+
+## E. Approval status recorded 31 December 2026
+
+- **Editorial/project approval:** The project owner replied "Approved" in the project continuation conversation after being asked whether Queen's editorial approval and the specialist approval had been obtained. This is recorded as confirmation to proceed with the editorial/project approval gate. The individual reviewer's name, role, date of Queen's own review and any itemised corrections were not supplied; this record does not fabricate those details.
+- **Specialist payments/compliance approval:** Not evidenced in the repository or conversation. This gate remains pending until a qualified specialist's approval and identity/qualifications are recorded.
+- **Technical browser acceptance:** Not evidenced. This gate remains pending until real browser/device testing is completed and recorded.
+- **Production authorisation:** Not granted. The PR remains draft and must not be merged or deployed while the specialist and technical gates remain open.
+
 ## Important status rule
 
 Until the applicable human approvals and browser acceptance are recorded, PR #25 must remain a draft and must not be merged or deployed. Automated source-quality success is evidence of repository-level checks only; it is not client, legal, regulatory, accessibility or production acceptance.
