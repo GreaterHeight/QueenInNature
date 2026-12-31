@@ -139,12 +139,6 @@
 <li>Are continuity and recovery procedures tested with realistic failure scenarios?</li>
 </ul>
 
-<h2>Conclusion: completion is a financial fact, not a notification</h2>
-<p>Transaction lifecycle management creates a disciplined connection between the customer's instruction, the systems that process it, the institutions that move value, the records that account for it and the teams responsible for resolving exceptions. It helps an organisation move beyond a narrow view of payment success and build a more complete picture of operational and financial truth.</p>
-<p>The most important principle is simple: a transaction should not be treated as fully resolved merely because a notification was generated or one system returned a positive response. Its final status should be supported by the evidence required for that payment type—processing records, settlement confirmation, reconciliation, exception resolution and accountable closure.</p>
-<p>When this discipline is embedded in technology, procedures, reporting and team ownership, it strengthens financial accuracy, customer trust, resilience and the ability to scale. The result is not simply faster payments. It is a payment operation that can explain what happened, demonstrate where the money went and show why the transaction is considered complete.</p>
-
-
 <h2>Designing transaction states that mean something</h2>
 <p>A lifecycle becomes manageable when every status has a precise operational meaning. Labels such as pending, successful, failed, reversed and settled are often used casually, yet they may describe different events at different points in the payment chain. A customer-facing channel may show success because an instruction was accepted, while a downstream processor may still be waiting for execution. A bank may have accepted a transfer file without confirming that every beneficiary was credited. If teams use the same word for these different events, reporting becomes misleading and customer communication becomes inconsistent.</p>
 <p>A sound status model defines each state, the evidence required to enter it, the events that can move it forward and the roles permitted to change it. For example, “initiated” can mean that a valid request has been captured; “authorised” can mean that the required approval has been obtained; “submitted” can mean that an instruction has left the originating system; and “confirmed” should be reserved for an outcome supported by an appropriate response or settlement record. “Reconciled” means that the relevant records have been compared and the result is supported by evidence. These definitions should be documented in a shared data dictionary and reflected consistently in operational dashboards, APIs, reports and customer messages.</p>
@@ -170,12 +164,20 @@
 <p>The next step is to agree a common status vocabulary and minimum event dataset. Teams can then build a transaction-level view that connects the records already available, rather than waiting for a large technology transformation. Exceptions should be prioritised according to financial exposure, customer impact, age and the risk of further action. Automation can then be introduced for deterministic checks, while ambiguous or high-impact cases remain subject to appropriate human review.</p>
 <p>Finally, the organisation should establish a recurring review of lifecycle performance. The review should ask whether exceptions are increasing, whether particular partners or channels are producing repeated delays, whether customer communication is accurate, and whether control evidence is complete. Improvements should be owned by named people and tested against baseline measures. Transaction lifecycle management becomes sustainable when it is treated as a shared operating discipline rather than a dashboard project.</p>
 
+<h2>Conclusion: completion is a financial fact, not a notification</h2>
+<p>Transaction lifecycle management creates a disciplined connection between the customer's instruction, the systems that process it, the institutions that move value, the records that account for it and the teams responsible for resolving exceptions. It helps an organisation move beyond a narrow view of payment success and build a more complete picture of operational and financial truth.</p>
+<p>The most important principle is simple: a transaction should not be treated as fully resolved merely because a notification was generated or one system returned a positive response. Its final status should be supported by the evidence required for that payment type—processing records, settlement confirmation, reconciliation, exception resolution and accountable closure.</p>
+<p>When this discipline is embedded in technology, procedures, reporting and team ownership, it strengthens financial accuracy, customer trust, resilience and the ability to scale. The result is not simply faster payments. It is a payment operation that can explain what happened, demonstrate where the money went and show why the transaction is considered complete.</p>
+
+
+
+
 <h2>References and further reading</h2>
 <ol class="article-references">
 <li>Central Bank of Nigeria. <a href="https://www.cbn.gov.ng/PaymentsSystem/psv2028.html" target="_blank" rel="noopener noreferrer">Nigeria Payments System Vision 2028</a> (2026).</li>
 <li>Central Bank of Nigeria. <a href="https://www.cbn.gov.ng/PaymentsSystem/" target="_blank" rel="noopener noreferrer">Payments System Supervision</a>.</li>
 <li>Committee on Payments and Market Infrastructures / IOSCO. <a href="https://www.bis.org/cpmi/publ/d101a.pdf" target="_blank" rel="noopener noreferrer">Principles for Financial Market Infrastructures</a> (2012).</li>
-<li>Bank for International Settlements. <a href="https://www.bis.org/committees/cpmi/pfmi/overview.htm" target="_blank" rel="noopener noreferrer">PFMI overview: settlement finality and operational risk</a>.</li>
+<li>Bank for International Settlements. <a href="https://www.bis.org/committees/cpmi/pfmi/overview" target="_blank" rel="noopener noreferrer">PFMI overview: settlement finality and operational risk</a>.</li>
 <li>SWIFT. <a href="https://www.swift.com/standards/iso-20022" target="_blank" rel="noopener noreferrer">ISO 20022 overview</a>.</li>
 </ol>
 <p class="article-disclaimer">This article is educational and operational in nature. It is not legal, regulatory, accounting or investment advice. Payment providers should obtain advice appropriate to their licence, product, contracts and current regulatory obligations.</p>
