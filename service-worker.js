@@ -1,7 +1,7 @@
-/* Queen In Nature PWA service worker — v3.0.10 */
+/* Queen In Nature PWA service worker — v3.0.11 */
 "use strict";
 const CACHE_PREFIX = "queen-in-nature-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.0.10`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.0.11`;
 const CORE = [
   "./",
   "./index.html",
@@ -40,6 +40,12 @@ const CORE = [
   "./assets/images/Queen002.webp",
   "./assets/images/Queen006.webp",
   "./assets/images/Smiling-Queen.webp",
+  "./assets/images/transaction-lifecycle-cover.svg",
+  "./assets/images/reconciliation-systems-cover.svg",
+  "./assets/images/discrepancy-resolution-cover.svg",
+  "./assets/images/process-design-cover.svg",
+  "./assets/images/cross-functional-collaboration-cover.svg",
+  "./assets/images/data-integrity-risk-cover.svg",
   "./assets/images/Queen-Laughing Woman-in-Navy-Hoodie.jpg",
     "./assets/images/pwa-icon-192.png",
   "./assets/images/pwa-icon-512.png"
