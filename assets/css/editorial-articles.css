@@ -63,3 +63,22 @@
 .related-library-link a:hover,.related-library-link a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.related-articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.related-reading{margin-top:3rem;padding-top:2rem}.related-articles-grid{grid-template-columns:1fr}.related-article-card{padding:1.15rem}.related-library-link{text-align:left}}
+
+/* Image-led Insights catalogue cards */
+.editorial-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.editorial-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid rgba(27,42,74,.13);border-radius:12px;box-shadow:0 5px 18px rgba(27,42,74,.055);padding:0}
+.editorial-card-image{display:block;aspect-ratio:16/9;overflow:hidden;background:#dce8f6}
+.editorial-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.editorial-card:hover .editorial-card-image img{transform:scale(1.035)}
+.editorial-card-content{display:flex;flex-direction:column;flex:1;padding:1.15rem 1.2rem 1.25rem}
+.editorial-card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .8rem;margin-bottom:.75rem;color:#6b7280;font-size:.72rem}
+.editorial-card-meta span:first-child{color:#8c0d0c;border:1px solid rgba(140,13,12,.4);padding:.2rem .45rem;font-weight:650}
+.editorial-card h3{font-size:1.12rem;line-height:1.35;margin:.1rem 0 .65rem;color:#1b2a4a}
+.editorial-card h3 a{color:inherit;text-decoration:none}
+.editorial-card h3 a:hover,.editorial-card h3 a:focus-visible{color:#1f4e9a;text-decoration:underline;text-underline-offset:3px}
+.editorial-card p{font-size:.88rem;line-height:1.65;color:#596575;margin:0 0 1rem}
+.editorial-card-footer{display:flex;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.85rem;border-top:1px solid rgba(27,42,74,.12);color:#78808c;font-size:.72rem}
+.editorial-card .text-link{align-self:flex-end;margin-top:.8rem}
+@media(max-width:900px){.editorial-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.editorial-list{grid-template-columns:1fr;gap:1rem}.editorial-card-content{padding:1rem}.editorial-card-image{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.editorial-card-image img{transition:none}}

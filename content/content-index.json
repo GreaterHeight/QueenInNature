@@ -16,7 +16,9 @@
         "Settlement",
         "Operational controls"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/transaction-lifecycle-cover.svg",
+      "imageAlt": "Illustration of a transaction lifecycle moving through controlled stages"
     },
     {
       "title": "Reconciliation Across Wallets, Bank Accounts, Payouts and Settlements",
@@ -32,7 +34,9 @@
         "Payouts",
         "Settlement"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/reconciliation-systems-cover.svg",
+      "imageAlt": "Illustration of connected reconciliation records and financial systems"
     },
     {
       "title": "Finding, Investigating and Resolving Reconciliation Discrepancies",
@@ -48,7 +52,9 @@
         "Audit trail",
         "Exception handling"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/discrepancy-resolution-cover.svg",
+      "imageAlt": "Illustration of detecting, tracing and resolving reconciliation discrepancies"
     },
     {
       "title": "Designing Better Process Flows for Clarity, Structure and Efficiency",
@@ -64,7 +70,9 @@
         "Efficiency",
         "Continuous improvement"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/process-design-cover.svg",
+      "imageAlt": "Illustration of a structured process design and improvement workflow"
     },
     {
       "title": "Cross-Functional Collaboration: The Operating System Behind Smooth Operations",
@@ -80,7 +88,9 @@
         "Operating cadence",
         "Accountability"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/cross-functional-collaboration-cover.svg",
+      "imageAlt": "Illustration of operations, finance and technology teams working toward a shared outcome"
     },
     {
       "title": "Data Integrity, Compliance and Risk Management in Payment Operations",
@@ -96,7 +106,9 @@
         "Risk management",
         "Customer funds"
       ],
-      "status": "published"
+      "status": "published",
+      "image": "assets/images/data-integrity-risk-cover.svg",
+      "imageAlt": "Illustration representing data integrity, controls and trust"
     }
   ],
   "resources": []
