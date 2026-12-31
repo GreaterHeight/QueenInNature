@@ -1,6 +1,103 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-12-28",
-  "insights": [],
+  "last_updated": "2026-12-31",
+  "insights": [
+    {
+      "title": "Transaction Lifecycle Management: From Initiation to Verified Closure",
+      "summary": "A practical guide to the full payment journey, from instruction capture and processing through settlement, reconciliation, exception management and accountable closure.",
+      "category": "Payment Operations",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 25,
+      "url": "articles/transaction-lifecycle-management.html",
+      "tags": [
+        "Transaction lifecycle",
+        "Payment processing",
+        "Settlement",
+        "Operational controls"
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Reconciliation Across Wallets, Bank Accounts, Payouts and Settlements",
+      "summary": "How four connected reconciliation layers help establish that customer balances, bank cash, outgoing disbursements and incoming settlement records agree.",
+      "category": "Reconciliation",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 24,
+      "url": "articles/reconciliation-wallets-banks-payouts-settlements.html",
+      "tags": [
+        "Wallet reconciliation",
+        "Bank reconciliation",
+        "Payouts",
+        "Settlement"
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Finding, Investigating and Resolving Reconciliation Discrepancies",
+      "summary": "An evidence-led break-management method for detecting mismatches, testing root causes, quantifying exposure and correcting records without rewriting history.",
+      "category": "Reconciliation",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 25,
+      "url": "articles/investigating-reconciliation-discrepancies.html",
+      "tags": [
+        "Break management",
+        "Root-cause analysis",
+        "Audit trail",
+        "Exception handling"
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Designing Better Process Flows for Clarity, Structure and Efficiency",
+      "summary": "A four-stage method for observing real work, diagnosing friction, redesigning handoffs and guardrails, then measuring a controlled pilot.",
+      "category": "Process Improvement",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 24,
+      "url": "articles/designing-improving-process-flows.html",
+      "tags": [
+        "Process mapping",
+        "Workflow design",
+        "Efficiency",
+        "Continuous improvement"
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Cross-Functional Collaboration: The Operating System Behind Smooth Operations",
+      "summary": "How shared definitions, explicit handoff contracts, decision rights and operating cadences connect specialist teams around a reliable end-to-end outcome.",
+      "category": "Operational Collaboration",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 22,
+      "url": "articles/cross-functional-collaboration-smooth-operations.html",
+      "tags": [
+        "Cross-functional teams",
+        "Handoffs",
+        "Operating cadence",
+        "Accountability"
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Data Integrity, Compliance and Risk Management in Payment Operations",
+      "summary": "The data, governance and risk controls that help payment organisations protect records, meet applicable obligations and contain operational exposure.",
+      "category": "Data & Risk",
+      "datePublished": "2026-12-31",
+      "author": "Queen Obiwulu",
+      "readingTime": 25,
+      "url": "articles/data-integrity-compliance-risk-management.html",
+      "tags": [
+        "Data integrity",
+        "Compliance",
+        "Risk management",
+        "Customer funds"
+      ],
+      "status": "published"
+    }
+  ],
   "resources": []
 }

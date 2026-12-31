@@ -1,0 +1,25 @@
+Test ID,Test,Status,Evidence / Limitation
+ED-01,Original 6 Articles Details.docx recovered and read in full,PASS,Three-page source read; A-F topic mapping confirmed
+ED-02,Article A body within 4000-5000 words,PASS,4993 words before references; headings and captions included
+ED-03,Article B body within 4000-5000 words,PASS,4609 words before references; headings and captions included
+ED-04,Article C body within 4000-5000 words,PASS,4929 words before references; headings and captions included
+ED-05,Article D body within 4000-5000 words,PASS,4694 words before references; headings and captions included
+ED-06,Article E body within 4000-5000 words,PASS,4316 words before references; headings and captions included
+ED-07,Article F body within 4000-5000 words,PASS,4994 words before references; headings and captions included
+ED-08,At least three relevant inline visuals per article,PASS,Three explanatory SVG diagrams per article; all 18 have role img, title and desc; these are not photographs
+ED-09,Article conclusions placed at end before references,PASS,Verified all six article structures
+ED-10,Contextual primary-source citations,PASS WITH SCOPE,Added to material CBN/BIS/ISO/NDPA/PCI claims; B and C contain general operational analysis rather than jurisdiction-specific legal claims
+ED-11,Homepage insight section follows personal-section,PASS,Static source-order check
+ED-12,All six articles in Insights catalogue,PASS,content/content-index.json contains six entries
+ED-13,Reading times match final word counts,PASS,Recalculated at approximately 200 words per minute
+ED-14,All six article URLs present in sitemap,PASS,Six article routes found
+ED-15,Article canonical,Open Graph and Twitter metadata,PASS,Verified on all six pages
+ED-16,All six article pages and editorial assets precached,PASS,service-worker.js includes all six pages, catalogue, script and stylesheet
+ED-17,Service-worker cache version,PASS,v3.0.8
+ED-18,Repository source-quality workflow,PASS,GitHub Actions PR run 52946390634 completed successfully on PR head 11e190e1d9e0b3447aab0db8ef3a44466128e4e6; local references, JSON, manifest, sitemap and JavaScript syntax checks passed
+ED-19,Desktop/tablet/mobile browser acceptance,NOT TESTED,Requires browser/device QA; do not infer from source checks
+ED-20,Keyboard/screen-reader/contrast/reflow acceptance,NOT TESTED,Manual accessibility QA required
+ED-21,PWA install/update/offline behaviour,NOT TESTED,Requires HTTPS browser/device runtime
+ED-22,Specialist payments/compliance review,PENDING,Qualified review required for safeguarding, settlement finality, AML/sanctions, NDPA and PCI DSS applicability
+ED-23,Queen editorial and factual-experience sign-off,PENDING,Client review required before public release
+ED-24,Production merge/deployment,NOT APPROVED,Draft PR #25 only; production branch remains unchanged
