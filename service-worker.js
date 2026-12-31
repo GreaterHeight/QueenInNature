@@ -1,7 +1,7 @@
-/* Queen In Nature PWA service worker — v3.0.9 */
+/* Queen In Nature PWA service worker — v3.0.10 */
 "use strict";
 const CACHE_PREFIX = "queen-in-nature-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.0.8`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.0.10`;
 const CORE = [
   "./",
   "./index.html",
