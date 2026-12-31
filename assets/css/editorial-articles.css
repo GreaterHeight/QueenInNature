@@ -40,3 +40,26 @@
 @media(max-width:850px){.insights-home-intro{grid-template-columns:1fr;gap:1rem}.insights-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.insights-home-grid{grid-template-columns:1fr}.insight-home-art{height:210px}.article-content{padding-top:2rem}.article-figure{padding:.55rem;margin-inline:-.35rem}.article-meta{gap:.5rem 1rem}}
 @media(prefers-reduced-motion:no-preference){.insight-home-card{transition:transform .2s ease,box-shadow .2s ease}.insight-home-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.16)}}
+
+/* Related reading on long-form article pages */
+.related-reading{margin-top:4.5rem;padding-top:2.5rem;border-top:1px solid rgba(27,42,74,.16)}
+.related-reading-heading{max-width:660px;margin-bottom:1.5rem}
+.related-reading-heading .eyebrow{color:#806b3d}
+.related-reading-heading h2{margin:.45rem 0 .55rem;color:#1b2a4a}
+.related-reading-heading p{margin:0;color:#596579;line-height:1.65}
+.related-articles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.related-article-card{display:flex;flex-direction:column;min-width:0;padding:1.35rem;background:#fbfff1;border:1px solid rgba(27,42,74,.13);border-top:3px solid #3066be}
+.related-article-card:nth-child(2){border-top-color:#c9ae72}
+.related-article-card:nth-child(3){border-top-color:#090c9b}
+.related-article-category{color:#806b3d;font-size:.65rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.related-article-card h3{margin:.8rem 0 .55rem;font-size:1.16rem;line-height:1.25}
+.related-article-card h3 a{color:#1b2a4a;text-decoration:none}
+.related-article-card h3 a:hover,.related-article-card h3 a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.related-article-card p{margin:0 0 1rem;color:#596579;font-size:.86rem;line-height:1.65}
+.related-article-link{margin-top:auto;color:#1f4e9a;font-size:.78rem;font-weight:700;text-decoration:none}
+.related-article-link:hover,.related-article-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.related-library-link{margin:1.5rem 0 0;text-align:right}
+.related-library-link a{color:#1f4e9a;font-size:.86rem;font-weight:700;text-decoration:none}
+.related-library-link a:hover,.related-library-link a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.related-articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.related-reading{margin-top:3rem;padding-top:2rem}.related-articles-grid{grid-template-columns:1fr}.related-article-card{padding:1.15rem}.related-library-link{text-align:left}}
