@@ -1,7 +1,7 @@
-/* Queen In Nature PWA service worker — v3.0.5 */
+/* Queen In Nature PWA service worker — v3.0.6 */
 "use strict";
 const CACHE_PREFIX = "queen-in-nature-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.0.5`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.0.6`;
 const CORE = [
   "./",
   "./index.html",
@@ -9,6 +9,12 @@ const CORE = [
   "./experience.html",
   "./expertise.html",
   "./insights.html",
+  "./articles/transaction-lifecycle-management.html",
+  "./articles/reconciliation-wallets-banks-payouts-settlements.html",
+  "./articles/investigating-reconciliation-discrepancies.html",
+  "./articles/designing-improving-process-flows.html",
+  "./articles/cross-functional-collaboration-smooth-operations.html",
+  "./articles/data-integrity-compliance-risk-management.html",
   "./media.html",
   "./resources.html",
   "./opportunities.html",
@@ -20,6 +26,8 @@ const CORE = [
   "./content/content-index.json",
   "./assets/js/editorial.js",
   "./assets/css/styles.css",
+  "./assets/css/editorial-articles.css",
+  "./content/content-index.json",
   "./assets/js/site.js",
   "./assets/js/translations-fr.js",
   "./assets/js/search.js",
