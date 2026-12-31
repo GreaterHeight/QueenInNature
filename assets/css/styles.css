@@ -688,3 +688,148 @@ html[data-theme="dark"] body.not-found .not-found-panel p{color:#C8D0DD}
 .footer-social .icon-fill{fill:currentColor;stroke:none}
 .footer-social .icon-cut{fill:var(--brand-navy-blue);stroke:none}
 @media(max-width:720px){.footer-social{margin-top:1.1rem;gap:.6rem}.footer-social a{width:2.55rem;height:2.55rem}}
+
+
+/* Homepage professional insights — editorial card layout */
+.insights-home-section {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  background: #fbfff1;
+  color: #1b2a4a;
+  overflow: hidden;
+}
+.insights-home-section .container {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+}
+.insights-home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.insights-home-intro > div { max-width: 680px; }
+.insights-home-intro .display {
+  max-width: 15ch;
+  margin: .65rem 0 0;
+  line-height: .98;
+  text-wrap: balance;
+}
+.insights-home-intro > p {
+  max-width: 48ch;
+  margin: 0 0 .35rem;
+  color: #536176;
+  line-height: 1.75;
+  font-size: .98rem;
+}
+.insights-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+.insight-home-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(27, 42, 74, .12);
+  box-shadow: 0 12px 34px rgba(27, 42, 74, .055);
+  overflow: hidden;
+}
+.insight-home-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  overflow: hidden;
+  background: #dce7f5;
+}
+.insight-home-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+.insight-home-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 2vw, 1.65rem);
+}
+.insight-home-category {
+  display: inline-block;
+  margin-bottom: .75rem;
+  color: #806b3d;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+}
+.insight-home-copy h3 {
+  margin: 0 0 .8rem;
+  color: #1b2a4a;
+  font-family: inherit;
+  font-size: clamp(1.18rem, 1.55vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.insight-home-copy p {
+  margin: 0 0 1.25rem;
+  color: #596579;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.insight-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding-top: .25rem;
+  color: #1f4e9a;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 78, 154, .35);
+  padding-bottom: .35rem;
+}
+.insight-home-link:hover,
+.insight-home-link:focus-visible {
+  color: #090c9b;
+  border-color: currentColor;
+}
+.insights-home-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+.insights-home-action .button { white-space: normal; }
+@media (max-width: 900px) {
+  .insights-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insights-home-intro { grid-template-columns: 1fr  .8fr; gap: 2rem; }
+}
+@media (max-width: 640px) {
+  .insights-home-section { padding: 3.75rem 0; }
+  .insights-home-section .container { width: min(100% - 2.25rem, 100%); }
+  .insights-home-intro { grid-template-columns: 1fr; gap: .9rem; margin-bottom: 1.75rem; }
+  .insights-home-intro .display { max-width: 17ch; }
+  .insights-home-intro > p { font-size: .9rem; }
+  .insights-home-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .insight-home-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .insight-home-art { height: 100%; min-height: 100%; aspect-ratio: auto; }
+  .insight-home-copy { padding: 1rem; }
+  .insight-home-category { margin-bottom: .45rem; font-size: .58rem; }
+  .insight-home-copy h3 { font-size: 1.03rem; line-height: 1.12; }
+  .insight-home-copy p { font-size: .78rem; line-height: 1.55; margin-bottom: .8rem; }
+  .insight-home-link { font-size: .7rem; }
+}
+@media (max-width: 390px) {
+  .insight-home-card { grid-template-columns: 1fr; }
+  .insight-home-art { aspect-ratio: 16 / 9; min-height: 0; }
+  .insight-home-copy { padding: 1.1rem; }
+}
