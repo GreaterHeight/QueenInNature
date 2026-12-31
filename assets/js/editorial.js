@@ -45,12 +45,15 @@
           const href = safeHref(item.url);
           if (!href) return "";
           return `<article class="editorial-card">
+            <a class="editorial-card-image" href="${safe(href)}" tabindex="-1" aria-hidden="true"><img src="${safe(item.image || "assets/images/Queen001.webp")}" alt="" loading="lazy" decoding="async"></a>
+            <div class="editorial-card-content">
             <div class="editorial-card-meta"><span>${safe(item.category || "General")}</span><span>${safe(date)}</span></div>
             <h3><a href="${safe(href)}">${safe(item.title)}</a></h3>
             <p>${safe(item.summary)}</p>
             <div class="editorial-card-footer"><span>${safe(item.author || "Queen Obiwulu")}</span><span>${type}</span></div>
             ${tags ? `<div class="editorial-tags">${tags}</div>` : ""}
-            <a class="text-link" href="${safe(href)}">Read more <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="${safe(href)}">Read article <span aria-hidden="true">→</span></a>
+            </div>
           </article>`;
         }).join("");
       };
